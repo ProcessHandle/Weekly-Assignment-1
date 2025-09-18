@@ -6,36 +6,58 @@ let score = 0
 let lives = 3
 let qcount
 
-function getrnum() { 
-    if (difficulty === "easy")
-        return Math.floor(Math.random() * 10)
-    if (difficulty === "medium")
-        return Math.floor(Math.random() * 10) + 1
-    if (difficulty === "hard")
-        return Math.floor(Math.random() * 101)
+function getrnum(ma, mi) {
+    return Math.floor(Math.random() * (ma - mi + 1)) + mi // Adapted to handle different cases dynamically.
 }
 
 function qgen() {
-    let n1 = getrnum()
-    let n2 = getrnum()
-    let ops = ["+", "-", "*", "/"]
-    let op = ops[Math.floor(Math.random() * ops.length)] // our random operator selector. 
+    let n1
+    let n2
+    let ops
+    let op
     let a
+
+    if (difficulty === "easy") { 
+        n1 = getrnum(9, 0)
+        n2 = getrnum(9, 0)
+        ops = ["+", "-"]
+    } else if (difficulty === "medium") {
+        if (Math.random() < 0.5) { // 50/50 chance to get a harder equation
+            n1 = getrnum(99, 0)
+            n2 = getrnum(99, 0)
+            ops = ["+", "-"]
+        } else {
+            n1 = getrnum(99, 1)
+            n2 = getrnum(9, 1)
+            ops = ["*", "/", "%"]
+        }
+    } else if (difficulty === "hard") {
+        if (Math.random() < 0.5) { // 50/50 chance to get a harder equation
+            n1 = getrnum(999, 0) // 3 digits this time
+            n2 = getrnum(999, 0)
+            ops = ["+", "-"]
+        } else {
+            n1 = getrnum(99, 10) // 2 digits this time
+            n2 = getrnum(9, 1)
+            ops = ["*", "/", "%"]
+        }
+    }
+    op = ops[Math.floor(Math.random() * ops.length)] // our random operator selector by using array length as our max. 
 
     switch (op) { // Never knew switch could be so useful to control conditions!
         case "+": a = n1 + n2; break
         case "-": a = n1 - n2; break
         case "*": a = n1 * n2; break
-        case "/": 
+        case "/":
             if (n2 === 0) n2 = 1 // So that we make sure theres no division by zero which is undefined. 
-            a = Math.floor(n1 / n2) 
+            a = Math.floor(n1 / n2)
             break
     }
     return { q: `${n1} ${op} ${n2}`, a } // Returning a equation as a string and then an answer as an integer for easy integration. 
 }
 
 function popscore(bool) { // Thought this would be an easier way to handle dynamic score changes externally. 
-    if (typeof bool === "boolean") { 
+    if (typeof bool === "boolean") {
         if (mode === "3out") {
             if (bool) score += 10
             else {
@@ -73,8 +95,8 @@ function doit(cond) {
             else if (pro === 2) difficulty = "medium"
             else if (pro === 3) difficulty = "hard"
             else {
-                console.log("Invalid difficulty.")
-                return
+                console.log("Invalid difficulty try again.")
+                pro = parseInt(prompt("Choose your difficulty:\n1. Easy\n2. Medium\n3. Hard\n> "))
             }
         }
 
@@ -87,7 +109,7 @@ function doit(cond) {
             let osc = score
             if (pro !== answer) {
                 popscore(false)
-                console.log(`Wrong! Score: ${osc} - 5 = ${score} | Lives: ${lives}`)
+                console.log(`Wrong! The answer was: ${answer} | Score: ${osc} - 5 = ${score} | Lives: ${lives}`)
             } else {
                 popscore(true)
                 console.log(`Correct! Score: ${osc} + 10 = ${score}`)
