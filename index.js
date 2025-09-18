@@ -52,6 +52,8 @@ function qgen() {
             if (n2 === 0) n2 = 1 // So that we make sure theres no division by zero which is undefined. 
             a = Math.floor(n1 / n2)
             break
+        case "%": a = n1 % n2; break
+
     }
     return { q: `${n1} ${op} ${n2}`, a } // Returning a equation as a string and then an answer as an integer for easy integration. 
 }
@@ -113,7 +115,8 @@ function doit(cond) {
                     doit(true)
                 }
             } else {
-                if (pro !== answer) {
+                let reparse = parseInt(pro)
+                if (reparse !== answer) {
                     popscore(false);
                     console.log(`Wrong! The answer was: ${answer} | Score: ${osc} - 5 = ${score} | Lives: ${lives}`);
                 } else {
