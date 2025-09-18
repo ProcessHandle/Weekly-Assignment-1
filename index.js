@@ -17,7 +17,7 @@ function qgen() {
     let op
     let a
 
-    if (difficulty === "easy") { 
+    if (difficulty === "easy") {
         n1 = getrnum(9, 0)
         n2 = getrnum(9, 0)
         ops = ["+", "-"]
@@ -60,10 +60,7 @@ function popscore(bool) { // Thought this would be an easier way to handle dynam
     if (typeof bool === "boolean") {
         if (mode === "3out") {
             if (bool) score += 10
-            else {
-                score -= 5
-                lives-- // Decrement lives which will help us keep track in our main function. 
-            }
+            else lives-- // Decrement lives which will help us keep track in our main function. 
         } else if (mode === "max") {
             if (bool) score += 10
             else score -= 5
@@ -104,15 +101,25 @@ function doit(cond) {
             let eq = qgen()
             let question = eq.q
             let answer = eq.a
-            pro = parseInt(prompt(`What is: ${question}?\n > `))
+            pro = prompt(`What is: ${question}?\n > `)
 
             let osc = score
-            if (pro !== answer) {
-                popscore(false)
-                console.log(`Wrong! The answer was: ${answer} | Score: ${osc} - 5 = ${score} | Lives: ${lives}`)
+            if (pro === "skip") {
+                if (mode === "3out") {
+                    popscore(false)
+                    console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives}-1`)
+                } else {
+                    console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives}`)
+                    doit(true)
+                }
             } else {
-                popscore(true)
-                console.log(`Correct! Score: ${osc} + 10 = ${score}`)
+                if (pro !== answer) {
+                    popscore(false);
+                    console.log(`Wrong! The answer was: ${answer} | Score: ${osc} - 5 = ${score} | Lives: ${lives}`);
+                } else {
+                    popscore(true);
+                    console.log(`Correct! Score: ${osc} + 10 = ${score}`);
+                }
             }
 
             if (mode === "max") qcount-- // Decrement from 20 so that we arent infinitely playing. 
