@@ -108,7 +108,7 @@ function doit(cond) {
             if (pro === "skip") {
                 if (mode === "3out") {
                     popscore(false)
-                    console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives} - 1`)
+                    console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives+1} - 1`) // Offset because im lazy
                 } else {
                     console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives}`)
                     doit(true)
@@ -120,7 +120,7 @@ function doit(cond) {
                     console.log(`Wrong! The answer was: ${answer} | Score: ${osc} - 5 = ${score} | Lives: ${lives}`);
                 } else {
                     popscore(true);
-                    console.log(`Correct! Score: ${osc} + 10 = ${score}`);
+                    console.log(`Correct! Score: ${osc} + 10 = ${score} | Lives: ${lives}`);
                 }
             }
 
