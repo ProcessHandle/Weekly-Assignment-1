@@ -95,8 +95,8 @@ function doit(cond) {
             else if (pro === 2) difficulty = "medium"
             else if (pro === 3) difficulty = "hard"
             else {
-                console.log("Invalid difficulty try again.")
-                pro = parseInt(prompt("Choose your difficulty:\n1. Easy\n2. Medium\n3. Hard\n> "))
+                console.log("Invalid difficulty start over.")
+                doit()
             }
         }
 
