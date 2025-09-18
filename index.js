@@ -69,7 +69,6 @@ function popscore(bool) { // Thought this would be an easier way to handle dynam
         }
         return score
     }
-    return "invalid input"
 }
 
 function doit(cond) {
@@ -83,8 +82,8 @@ function doit(cond) {
             mode = "max"
             qcount = 20
         } else {
-            console.log("Invalid mode.")
-            return
+            console.log("Invalid choice. Try again")
+            doit()
         }
         doit(true)
     } else if (cond) {
@@ -109,7 +108,7 @@ function doit(cond) {
             if (pro === "skip") {
                 if (mode === "3out") {
                     popscore(false)
-                    console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives}-1`)
+                    console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives} - 1`)
                 } else {
                     console.log(`Skipping question The answer was: ${answer} | Score: = ${score} | Lives: ${lives}`)
                     doit(true)
